@@ -336,7 +336,7 @@
         <button type="submit" class="w-full py-2.5 rounded-xl bg-goldbrand-400 hover:bg-goldbrand-500 text-emeraldbrand-950 text-sm font-black">🔓 Entrar</button>
         <button type="button" onclick="closeModal('modal-admin-login')" class="w-full py-2 rounded-xl bg-emeraldbrand-800 text-xs font-bold text-emerald-100">Voltar ao Site</button>
       </form>
-      <p class="text-[11px] text-emerald-300/70">PIN padrão inicial: <strong class="text-goldbrand-400">1234</strong></p>
+      <p id="admin-lock-notice" class="text-[11px] text-emerald-300/70">Acesso restrito à administração. Altere o PIN em Empresa / Nuvem.</p>
     </div>
   </div>
 
@@ -742,8 +742,8 @@ CREATE POLICY "Acesso sindarroz" ON public.sindarroz_sync FOR ALL USING (true) W
     let state = loadState();
     let calDate = new Date();
     let galleryFilter = 'TODAS';
-
-    function loadState() {
+    let failedPinAttempts = 0;
+    let pinLockedUntil = 0;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
@@ -1002,11 +1002,31 @@ CREATE POLICY "Acesso sindarroz" ON public.sindarroz_sync FOR ALL USING (true) W
 
     function loginAdmin(e) {
       e.preventDefault();
-      const pin = document.getElementById('admin-pin-input').value.trim();
-      if (pin !== state.adminPin) {
-        document.getElementById('admin-pin-error').classList.remove('hidden');
+      const now = Date.now();
+      const errEl = document.getElementById('admin-pin-error');
+      const noticeEl = document.getElementById('admin-lock-notice');
+      if (now < pinLockedUntil) {
+        const secs = Math.ceil((pinLockedUntil - now) / 1000);
+        errEl.textContent = `Muitas tentativas. Aguarde ${secs}s.`;
+        errEl.classList.remove('hidden');
         return;
       }
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin !== state.adminPin) {
+        failedPinAttempts += 1;
+        if (failedPinAttempts >= 5) {
+          pinLockedUntil = Date.now() + 60000;
+          failedPinAttempts = 0;
+          errEl.textContent = 'Bloqueado por 60s após 5 tentativas.';
+          if (noticeEl) noticeEl.textContent = 'Proteção anti-força bruta ativa.';
+        } else {
+          errEl.textContent = `PIN incorreto (${failedPinAttempts}/5).`;
+        }
+        errEl.classList.remove('hidden');
+        return;
+      }
+      failedPinAttempts = 0;
+      pinLockedUntil = 0;
       closeModal('modal-admin-login');
       document.getElementById('public-view').classList.add('hidden');
       document.getElementById('admin-view').classList.remove('hidden');
