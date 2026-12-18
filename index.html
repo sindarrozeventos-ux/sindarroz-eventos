@@ -744,6 +744,8 @@ CREATE POLICY "Acesso sindarroz" ON public.sindarroz_sync FOR ALL USING (true) W
     let galleryFilter = 'TODAS';
     let failedPinAttempts = 0;
     let pinLockedUntil = 0;
+
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
