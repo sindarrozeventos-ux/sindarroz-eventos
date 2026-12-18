@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sindarroz Eventos — Seu Evento em Boas Mãos!</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -350,9 +351,15 @@
           <p class="text-[11px] text-emerald-200/80">Agenda, Contratos Salvos, Avaliações, Fotos e Empresa</p>
         </div>
       </div>
-      <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 border border-rose-500/40 text-xs font-bold text-rose-200 hover:text-white transition">
-        Sair / Voltar à Vitrine
-      </button>
+      <div class="flex items-center gap-2">
+        <button onclick="syncFromCloud(true)" id="sz-cloud-badge" title="Clique para sincronizar agora com a nuvem" class="px-3 py-2 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 flex items-center gap-1.5 transition hover:bg-emerald-900/60">
+          <span id="sz-cloud-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="sz-cloud-text">☁️ Conectando...</span>
+        </button>
+        <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 border border-rose-500/40 text-xs font-bold text-rose-200 hover:text-white transition">
+          Sair / Voltar à Vitrine
+        </button>
+      </div>
     </div>
 
     <div class="flex overflow-x-auto gap-1.5 pb-1">
@@ -595,15 +602,16 @@
 
         <div class="pt-4 border-t border-emeraldbrand-800 space-y-3">
           <h4 class="text-xs font-black text-goldbrand-400">☁️ Backup &amp; Sincronização (Supabase / JSON)</h4>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="exportSindarrozJSON()" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">⬇️ Baixar Backup JSON</button>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="syncFromCloud(true)" class="py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">🔄 Sincronizar</button>
+            <button type="button" onclick="exportSindarrozJSON()" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">⬇️ Baixar JSON</button>
             <label class="py-2 rounded-xl bg-emeraldbrand-800 text-white text-xs font-bold text-center cursor-pointer">
               ⬆️ Importar JSON
               <input type="file" accept=".json" class="hidden" onchange="importSindarrozJSON(event)" />
             </label>
           </div>
           <div class="bg-emeraldbrand-950 border border-emeraldbrand-800 rounded-xl p-3 space-y-2 text-[11px]">
-            <p class="text-emerald-200">Para sincronizar celular + notebook na nuvem Supabase, execute este SQL no seu projeto:</p>
+            <p class="text-emerald-200">Conectado automaticamente à tabela <strong>sindarroz_sync</strong> no Supabase (sem conflito com a Tech Car).</p>
             <pre id="sz-sql-box" class="bg-black/70 text-emerald-300 p-2 rounded-lg overflow-x-auto select-all font-mono">CREATE TABLE IF NOT EXISTS public.sindarroz_sync (
   id TEXT PRIMARY KEY,
   payload JSONB NOT NULL,
@@ -711,6 +719,21 @@ CREATE POLICY "Acesso sindarroz" ON public.sindarroz_sync FOR ALL USING (true) W
   </div>
 
   <script>
+    const SUPABASE_URL = 'https://hbmuuuzktiabmqunyrak.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_JFf0iebZDVPWzI8kDWeo6A_1MAKFHqL';
+    const CLOUD_ROW_ID = 'sindarroz_principal';
+    let supabaseClient = null;
+    let cloudSyncTimer = null;
+    let isSyncingNow = false;
+
+    try {
+      if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (err) {
+      // Modo local ativo
+    }
+
     const STORAGE_KEY = 'sindarroz_eventos_app_v2';
     const INSTAGRAM_URL = 'https://www.instagram.com/sindarrozeventos?bqrl=MWN2czJscjBma3ZvaA==';
 
@@ -760,8 +783,90 @@ CREATE POLICY "Acesso sindarroz" ON public.sindarroz_sync FOR ALL USING (true) W
       }
     }
 
+    function setCloudBadge(status, text) {
+      const badge = document.getElementById('sz-cloud-badge');
+      const dot = document.getElementById('sz-cloud-dot');
+      const label = document.getElementById('sz-cloud-text');
+      if (!badge || !dot || !label) return;
+      label.textContent = text;
+      if (status === 'ok') {
+        badge.className = 'px-3 py-2 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 flex items-center gap-1.5 transition hover:bg-emerald-900/60';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      } else if (status === 'syncing') {
+        badge.className = 'px-3 py-2 rounded-xl bg-blue-950/80 border border-blue-500/40 text-[11px] font-bold text-blue-300 flex items-center gap-1.5 transition';
+        dot.className = 'w-2 h-2 rounded-full bg-yellow-400 animate-ping';
+      } else {
+        badge.className = 'px-3 py-2 rounded-xl bg-amber-950/70 border border-amber-500/40 text-[11px] font-bold text-amber-300 flex items-center gap-1.5 transition';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+      }
+    }
+
+    async function syncFromCloud(manualNotify = false) {
+      if (!supabaseClient) {
+        setCloudBadge('offline', '💾 Salvo Local');
+        return;
+      }
+      try {
+        setCloudBadge('syncing', '☁️ Sincronizando...');
+        const { data, error } = await supabaseClient
+          .from('sindarroz_sync')
+          .select('payload')
+          .eq('id', CLOUD_ROW_ID)
+          .maybeSingle();
+
+        if (error) throw error;
+
+        if (data && data.payload) {
+          const p = data.payload;
+          state = {
+            ...defaultState,
+            ...p,
+            company: { ...defaultState.company, ...(p.company || {}) }
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderPublicAll();
+          renderAdminAll();
+          setCloudBadge('ok', '☁️ Nuvem OK');
+          if (manualNotify) showToast('Dados sincronizados direto da nuvem!');
+        } else {
+          await pushToCloud();
+        }
+      } catch (e) {
+        setCloudBadge('offline', '💾 Salvo Local');
+        if (manualNotify) showToast('Sem conexão com a nuvem no momento. Dados salvos no dispositivo.', true);
+      }
+    }
+
+    async function pushToCloud() {
+      if (!supabaseClient || isSyncingNow) return;
+      isSyncingNow = true;
+      setCloudBadge('syncing', '☁️ Salvando...');
+      try {
+        const { error } = await supabaseClient
+          .from('sindarroz_sync')
+          .upsert({
+            id: CLOUD_ROW_ID,
+            payload: state,
+            updated_at: new Date().toISOString()
+          });
+        if (error) throw error;
+        setCloudBadge('ok', '☁️ Nuvem OK');
+      } catch (e) {
+        setCloudBadge('offline', '💾 Salvo Local');
+      } finally {
+        isSyncingNow = false;
+      }
+    }
+
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (supabaseClient) {
+        setCloudBadge('syncing', '☁️ Sincronizando...');
+        clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(() => {
+          pushToCloud();
+        }, 600);
+      }
     }
 
     function escapeHtml(s) {
@@ -1033,6 +1138,7 @@ CREATE POLICY "Acesso sindarroz" ON public.sindarroz_sync FOR ALL USING (true) W
       document.getElementById('public-view').classList.add('hidden');
       document.getElementById('admin-view').classList.remove('hidden');
       renderAdminAll();
+      syncFromCloud(false);
     }
 
     function logoutAdmin() {
@@ -1685,6 +1791,7 @@ CREATE POLICY "Acesso sindarroz" ON public.sindarroz_sync FOR ALL USING (true) W
     }
 
     renderPublicAll();
+    syncFromCloud(false);
   </script>
 </body>
 </html>
