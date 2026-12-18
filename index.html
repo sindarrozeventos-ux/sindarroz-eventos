@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sindarroz Eventos — Seu Evento em Boas Mãos!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            emeraldbrand: {
+              950: '#021f10',
+              900: '#04331b',
+              800: '#064e2a',
+              700: '#0b6b3a',
+            },
+            goldbrand: {
+              400: '#f5c518',
+              500: '#d4a017',
+              600: '#b3820c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #000000;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(245, 197, 24, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(245, 197, 24, 0.05) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23f5c518' stroke-width='1.3' stroke-opacity='0.14' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Taças de brinde --%3E%3Cpath d='M34 44 L44 44 L42 58 Q39 63 36 58 Z M39 63 L39 74 M34 74 L44 74'/%3E%3Cpath d='M54 41 L64 41 L61 55 Q58 60 55 55 Z M58 60 L58 71 M53 71 L63 71'/%3E%3C!-- Balões --%3E%3Cellipse cx='158' cy='46' rx='10' ry='12'/%3E%3Cpath d='M158 58 Q154 68 160 76'/%3E%3Cellipse cx='178' cy='58' rx='9' ry='11'/%3E%3Cpath d='M178 69 Q175 78 179 84'/%3E%3C!-- Estrela / Brilho de festa --%3E%3Cpath d='M110 24 L112 31 L119 33 L112 35 L110 42 L108 35 L101 33 L108 31 Z'/%3E%3Cpath d='M196 142 L197.5 147 L202.5 148.5 L197.5 150 L196 155 L194.5 150 L189.5 148.5 L194.5 147 Z'/%3E%3C!-- Ondas de piscina --%3E%3Cpath d='M30 158 Q40 152 50 158 T70 158 T90 158'/%3E%3Cpath d='M30 168 Q40 162 50 168 T70 168 T90 168'/%3E%3C!-- Bolo / Celebração --%3E%3Crect x='132' y='152' width='34' height='14' rx='3'/%3E%3Crect x='138' y='140' width='22' height='12' rx='2'/%3E%3Cpath d='M149 140 L149 133'/%3E%3Ccircle cx='149' cy='131' r='2'/%3E%3C!-- Confetes --%3E%3Ccircle cx='96' cy='112' r='2.2'/%3E%3Ccircle cx='132' cy='96' r='1.8'/%3E%3Ccircle cx='28' cy='114' r='1.8'/%3E%3Cpath d='M78 96 L84 102'/%3E%3Cpath d='M192 98 L198 92'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(180deg, #000000 0%, #050505 45%, #000000 100%);
+      background-attachment: fixed;
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #contract-print-area, #contract-print-area * { visibility: visible !important; }
+      #contract-print-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 20px !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col selection:bg-goldbrand-400 selection:text-emeraldbrand-950">
+
+  <!-- Toast de Notificação -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ==================== CABEÇALHO PÚBLICO ==================== -->
+  <header class="sticky top-0 z-40 bg-emeraldbrand-950/95 backdrop-blur-md border-b border-goldbrand-500/30 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="#inicio" class="flex items-center gap-3 min-w-0">
+        <div class="brand-logo-slot w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-goldbrand-400 bg-emeraldbrand-900 flex items-center justify-center overflow-hidden shadow-lg flex-shrink-0"></div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-lg font-black tracking-tight text-white truncate leading-tight">
+            Sindarroz <span class="text-goldbrand-400">Eventos</span>
+          </h1>
+          <p class="text-[10px] sm:text-xs text-emerald-200/80 truncate">Sua festa começa aqui</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs sm:text-sm font-semibold text-emerald-100">
+        <a href="#estrutura" class="hover:text-goldbrand-400 transition">Estrutura</a>
+        <a href="#galeria" class="hover:text-goldbrand-400 transition">Fotos</a>
+        <a href="#calendario" class="hover:text-goldbrand-400 transition">Datas Livres</a>
+        <a href="#faq" class="hover:text-goldbrand-400 transition">Dúvidas</a>
+        <a href="#avaliacoes" class="hover:text-goldbrand-400 transition">Avaliações</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://www.instagram.com/sindarrozeventos?bqrl=MWN2czJscjBma3ZvaA==" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 hover:opacity-90 text-xs font-bold text-white shadow transition">
+          <span>📸 Instagram</span>
+        </a>
+        <button onclick="openAdminLogin()" class="px-3 py-2 rounded-xl bg-emeraldbrand-800 hover:bg-emeraldbrand-700 border border-goldbrand-400/50 text-xs font-bold text-goldbrand-400 transition whitespace-nowrap">
+          🔒 Área do Dono
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VITRINE PÚBLICA ==================== -->
+  <main id="public-view" class="flex-1">
+
+    <!-- HERO -->
+    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 px-4 sm:px-6 bg-transparent border-b border-goldbrand-500/20">
+      <div class="max-w-5xl mx-auto text-center space-y-6">
+        <div class="brand-logo-slot w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full border-4 border-goldbrand-400 bg-emeraldbrand-900 flex items-center justify-center overflow-hidden shadow-2xl shadow-goldbrand-500/20"></div>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldbrand-400/15 border border-goldbrand-400/40 text-goldbrand-400 text-xs font-extrabold uppercase tracking-wider">
+          ✨ Espaço Completo para Festas, Casamentos &amp; Confraternizações
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          O local ideal para o seu evento no <span class="text-goldbrand-400">Sindarroz Eventos</span>
+        </h2>
+        <p class="max-w-2xl mx-auto text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+          Salão coberto amplo, cozinha industrial toda montada, freezer, cervejeira, churrasqueira com pia, piscina grande <strong>7x4m aquecida</strong> e área aberta gigante para brinquedos infláveis e eventos de todos os tamanhos.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="#calendario" class="px-6 py-3 rounded-xl bg-goldbrand-400 hover:bg-goldbrand-500 text-emeraldbrand-950 text-sm font-black shadow-lg transition">
+            📅 Ver Datas Livres
+          </a>
+          <button onclick="openWhatsAppQuote('')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-extrabold shadow-lg transition">
+            💬 Orçamento no WhatsApp
+          </button>
+          <a href="https://www.instagram.com/sindarrozeventos?bqrl=MWN2czJscjBma3ZvaA==" target="_blank" rel="noopener noreferrer" class="sm:hidden px-5 py-3 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 text-white text-sm font-bold shadow-lg">
+            📸 Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTRUTURA -->
+    <section id="estrutura" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+      <div class="text-center space-y-2">
+        <div class="brand-logo-slot w-12 h-12 mx-auto rounded-full border-2 border-goldbrand-400 bg-emeraldbrand-900 flex items-center justify-center overflow-hidden"></div>
+        <h3 class="text-2xl sm:text-3xl font-black text-white">Nossa <span class="text-goldbrand-400">Estrutura Completa</span></h3>
+        <p class="text-xs sm:text-sm text-emerald-200/80">Conforto, amplitude e segurança para você e seus convidados</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-emeraldbrand-900/80 border border-goldbrand-500/30 rounded-2xl p-5 space-y-2">
+          <div class="text-2xl">🏛️</div>
+          <h4 class="text-base font-extrabold text-goldbrand-400">Salão Coberto Amplo</h4>
+          <p class="text-xs sm:text-sm text-emerald-100/85">Espaço coberto arejado com <strong>30 jogos de mesas com cadeiras novas</strong> para casamentos, aniversários e reuniões.</p>
+        </div>
+        <div class="bg-emeraldbrand-900/80 border border-goldbrand-500/30 rounded-2xl p-5 space-y-2">
+          <div class="text-2xl">🍳</div>
+          <h4 class="text-base font-extrabold text-goldbrand-400">Cozinha Toda Montada</h4>
+          <p class="text-xs sm:text-sm text-emerald-100/85">Fogão industrial, forno industrial, pia ampla, <strong>freezer</strong> e <strong>cervejeira</strong> para manter tudo gelado.</p>
+        </div>
+        <div class="bg-emeraldbrand-900/80 border border-goldbrand-500/30 rounded-2xl p-5 space-y-2">
+          <div class="text-2xl">🔥</div>
+          <h4 class="text-base font-extrabold text-goldbrand-400">Área de Churrasqueira</h4>
+          <p class="text-xs sm:text-sm text-emerald-100/85">Churrasqueira completa com pia dedicada e bancada de apoio para seu churrasco.</p>
+        </div>
+        <div class="bg-emeraldbrand-900/80 border border-goldbrand-500/30 rounded-2xl p-5 space-y-2">
+          <div class="text-2xl">🏊</div>
+          <h4 class="text-base font-extrabold text-goldbrand-400">Piscina 7x4m Aquecida</h4>
+          <p class="text-xs sm:text-sm text-emerald-100/85">Piscina grande de <strong>7x4 metros aquecida</strong> para aproveitar em qualquer época do ano.</p>
+        </div>
+        <div class="bg-emeraldbrand-900/80 border border-goldbrand-500/30 rounded-2xl p-5 space-y-2">
+          <div class="text-2xl">🎪</div>
+          <h4 class="text-base font-extrabold text-goldbrand-400">Área Aberta Gigante</h4>
+          <p class="text-xs sm:text-sm text-emerald-100/85">Cabe futebol de sabão, escorregador inflável, pula-pula e muito mais ao mesmo tempo!</p>
+        </div>
+        <div class="bg-emeraldbrand-900/80 border border-goldbrand-500/30 rounded-2xl p-5 space-y-2">
+          <div class="text-2xl">🚻</div>
+          <h4 class="text-base font-extrabold text-goldbrand-400">Banheiros Masc. e Fem.</h4>
+          <p class="text-xs sm:text-sm text-emerald-100/85">Dois banheiros amplos e bem cuidados, garantindo conforto para todos os convidados.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" class="bg-emeraldbrand-900/40 border-y border-goldbrand-500/20 py-14 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <h3 class="text-2xl sm:text-3xl font-black text-white">Galeria de <span class="text-goldbrand-400">Fotos</span></h3>
+            <p class="text-xs sm:text-sm text-emerald-200/80">Veja o espaço vazio para dimensionar sua festa e também decorado durante eventos</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-emeraldbrand-950 p-1 border border-goldbrand-500/30">
+            <button onclick="setGalleryFilter('TODAS')" id="gal-btn-TODAS" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-goldbrand-400 text-emeraldbrand-950">Todas</button>
+            <button onclick="setGalleryFilter('vazio')" id="gal-btn-vazio" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-emerald-100 hover:text-white">Espaço Vazio</button>
+            <button onclick="setGalleryFilter('festa')" id="gal-btn-festa" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-emerald-100 hover:text-white">Durante Festas</button>
+          </div>
+        </div>
+        <div id="public-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- CALENDÁRIO PÚBLICO DE DATAS LIVRES -->
+    <section id="calendario" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 space-y-6">
+      <div class="text-center space-y-2">
+        <h3 class="text-2xl sm:text-3xl font-black text-white">Calendário de <span class="text-goldbrand-400">Disponibilidade</span></h3>
+        <p class="text-xs sm:text-sm text-emerald-200/80">Clique em uma data <strong class="text-emerald-400">livre</strong> para consultar orçamento direto no WhatsApp</p>
+      </div>
+
+      <div class="bg-emeraldbrand-900 border border-goldbrand-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <button onclick="changeCalMonth(-1)" class="px-3 py-2 rounded-xl bg-emeraldbrand-800 hover:bg-emeraldbrand-700 text-xs font-bold">← Anterior</button>
+          <h4 id="cal-month-label" class="text-sm sm:text-lg font-black text-goldbrand-400 capitalize">Mês</h4>
+          <button onclick="changeCalMonth(1)" class="px-3 py-2 rounded-xl bg-emeraldbrand-800 hover:bg-emeraldbrand-700 text-xs font-bold">Próximo →</button>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-emerald-200/70">
+          <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+        </div>
+        <div id="public-calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-3 border-t border-emeraldbrand-800 text-xs">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Livre</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-600/80 inline-block"></span> Reservada</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERGUNTAS FREQUENTES (FAQ) & LOCALIZAÇÃO -->
+    <section id="faq" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 space-y-4">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-black text-white">Perguntas <span class="text-goldbrand-400">Frequentes</span></h3>
+          <p class="text-xs sm:text-sm text-emerald-200/80">Tire suas dúvidas antes de reservar sua data</p>
+        </div>
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <details class="bg-emeraldbrand-900 border border-goldbrand-500/30 rounded-2xl p-4 cursor-pointer">
+            <summary class="font-bold text-goldbrand-400">A piscina é aquecida mesmo?</summary>
+            <p class="text-emerald-100/85 mt-2">Sim! Nossa piscina grande de <strong>7x4 metros</strong> é aquecida para garantir conforto em qualquer época do ano.</p>
+          </details>
+          <details class="bg-emeraldbrand-900 border border-goldbrand-500/30 rounded-2xl p-4 cursor-pointer">
+            <summary class="font-bold text-goldbrand-400">Cabe pula-pula, futebol de sabão e brinquedos infláveis?</summary>
+            <p class="text-emerald-100/85 mt-2">Com certeza! A área aberta é muito ampla e comporta vários brinquedos infláveis ao mesmo tempo, além do salão coberto com 30 jogos de mesas e cadeiras.</p>
+          </details>
+          <details class="bg-emeraldbrand-900 border border-goldbrand-500/30 rounded-2xl p-4 cursor-pointer">
+            <summary class="font-bold text-goldbrand-400">O que tem disponível na cozinha?</summary>
+            <p class="text-emerald-100/85 mt-2">Cozinha toda montada com fogão industrial, forno industrial, botijão de gás, pia ampla, freezer, cervejeira e área de churrasqueira com pia dedicada.</p>
+          </details>
+          <details class="bg-emeraldbrand-900 border border-goldbrand-500/30 rounded-2xl p-4 cursor-pointer">
+            <summary class="font-bold text-goldbrand-400">Como funciona o pagamento para reservar a data?</summary>
+            <p class="text-emerald-100/85 mt-2">A confirmação e bloqueio da data são feitos mediante pagamento de <strong>50% de sinal</strong>. Os outros 50% são pagos até a data acordada antes do evento.</p>
+          </details>
+          <details class="bg-emeraldbrand-900 border border-goldbrand-500/30 rounded-2xl p-4 cursor-pointer">
+            <summary class="font-bold text-goldbrand-400">É permitido som automotivo ou venda de ingressos?</summary>
+            <p class="text-emerald-100/85 mt-2">Não. É proibido som automotivo, bilheteria/venda de ingressos, fogos sem autorização e estacionar carros na parte de cerâmica.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-emeraldbrand-900 border border-goldbrand-500/40 rounded-2xl p-5 flex flex-col justify-between gap-4 h-fit">
+        <div class="space-y-2">
+          <h4 class="text-lg font-black text-goldbrand-400">📍 Como Chegar</h4>
+          <p id="map-address-label" class="text-xs sm:text-sm text-emerald-100/90">Rua República da Síria, 510 - Bairro Tibery - Uberlândia - MG</p>
+          <p class="text-xs text-emerald-200/75">Clique abaixo para traçar a rota direto no seu celular:</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="openMapsRoute('google')" class="py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black shadow transition">
+            🗺️ Google Maps
+          </button>
+          <button onclick="openMapsRoute('waze')" class="py-3 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-black shadow transition">
+            🚗 Abrir no Waze
+          </button>
+        </div>
+        <button onclick="openQuoteModal('')" class="w-full py-3 rounded-xl bg-goldbrand-400 hover:bg-goldbrand-500 text-emeraldbrand-950 text-xs sm:text-sm font-black shadow transition">
+          ✨ Solicitar Orçamento Rápido
+        </button>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES & ELOGIOS (COM MODERAÇÃO) -->
+    <section id="avaliacoes" class="bg-emeraldbrand-900/40 border-t border-goldbrand-500/20 py-14 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-black text-white">Avaliações de <span class="text-goldbrand-400">Clientes</span></h3>
+            <p id="public-reviews-summary" class="text-xs sm:text-sm text-emerald-200/80 mt-1">Veja o que dizem quem já realizou seu evento conosco</p>
+          </div>
+          <div id="public-reviews-list" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-emeraldbrand-900 border border-goldbrand-500/40 rounded-2xl p-5 space-y-4 h-fit">
+          <div>
+            <h4 class="text-base font-black text-goldbrand-400">⭐ Deixe sua avaliação</h4>
+            <p class="text-[11px] text-emerald-200/80">Seu elogio será analisado pela administração antes de aparecer na página.</p>
+          </div>
+          <form onsubmit="submitPublicReview(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-emerald-100 mb-1">Seu Nome *</label>
+              <input type="text" id="rev-author" required placeholder="Ex: Carlos Mendes" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-xs sm:text-sm text-white focus:border-goldbrand-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-emerald-100 mb-1">Nota *</label>
+              <select id="rev-rating" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-xs sm:text-sm text-goldbrand-400 font-bold focus:border-goldbrand-400 focus:outline-none">
+                <option value="5">⭐⭐⭐⭐⭐ (5 - Excelente)</option>
+                <option value="4">⭐⭐⭐⭐ (4 - Muito Bom)</option>
+                <option value="3">⭐⭐⭐ (3 - Bom)</option>
+                <option value="2">⭐⭐ (2 - Regular)</option>
+                <option value="1">⭐ (1 - Ruim)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-emerald-100 mb-1">Tipo de Evento</label>
+              <input type="text" id="rev-event" placeholder="Ex: Aniversário / Casamento / Confraternização" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-xs sm:text-sm text-white focus:border-goldbrand-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-emerald-100 mb-1">Seu Elogio / Comentário *</label>
+              <textarea id="rev-comment" rows="3" required placeholder="Conte como foi sua experiência no Sindarroz Eventos..." class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-xs sm:text-sm text-white focus:border-goldbrand-400 focus:outline-none"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-goldbrand-400 hover:bg-goldbrand-500 text-emeraldbrand-950 text-xs sm:text-sm font-black shadow transition">
+              Enviar Avaliação para Aprovação
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-emeraldbrand-950 border-t border-goldbrand-500/30 py-8 px-4 sm:px-6 text-center space-y-3">
+      <div class="brand-logo-slot w-14 h-14 mx-auto rounded-full border-2 border-goldbrand-400 bg-emeraldbrand-900 flex items-center justify-center overflow-hidden"></div>
+      <p id="footer-legal-name" class="text-xs sm:text-sm font-bold text-white">SINDARROZ – Sindicato da Indústria de Arroz de Minas Gerais</p>
+      <p id="footer-address" class="text-xs text-emerald-200/80">Rua República da Síria, 510 - Bairro Tibery - Uberlândia - MG • WhatsApp: (34) 99772-9027</p>
+      <div class="flex items-center justify-center gap-3 pt-1">
+        <button onclick="openWhatsAppQuote('')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">💬 WhatsApp</button>
+        <a href="https://www.instagram.com/sindarrozeventos?bqrl=MWN2czJscjBma3ZvaA==" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 text-xs font-bold text-white">📸 @sindarrozeventos</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== MODAL LOGIN ADMIN ==================== -->
+  <div id="modal-admin-login" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-emeraldbrand-900 border border-goldbrand-400/50 rounded-2xl w-full max-w-sm p-6 space-y-4 text-center shadow-2xl">
+      <div class="brand-logo-slot w-16 h-16 mx-auto rounded-full border-2 border-goldbrand-400 bg-emeraldbrand-950 flex items-center justify-center overflow-hidden"></div>
+      <div>
+        <h3 class="text-base font-black text-white">Área do Dono — Sindarroz Eventos</h3>
+        <p class="text-xs text-emerald-200/80 mt-1">Digite o PIN administrativo para acessar</p>
+      </div>
+      <form onsubmit="loginAdmin(event)" class="space-y-3">
+        <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="8" required placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-black px-4 py-3 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-goldbrand-400 focus:border-goldbrand-400 focus:outline-none" />
+        <p id="admin-pin-error" class="hidden text-xs text-rose-400 font-bold">PIN incorreto.</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-goldbrand-400 hover:bg-goldbrand-500 text-emeraldbrand-950 text-sm font-black">🔓 Entrar</button>
+        <button type="button" onclick="closeModal('modal-admin-login')" class="w-full py-2 rounded-xl bg-emeraldbrand-800 text-xs font-bold text-emerald-100">Voltar ao Site</button>
+      </form>
+      <p class="text-[11px] text-emerald-300/70">PIN padrão inicial: <strong class="text-goldbrand-400">1234</strong></p>
+    </div>
+  </div>
+
+  <!-- ==================== PAINEL ADMINISTRATIVO ==================== -->
+  <section id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
+    <div class="bg-emeraldbrand-900 border border-goldbrand-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="brand-logo-slot w-10 h-10 rounded-full border-2 border-goldbrand-400 bg-emeraldbrand-950 flex items-center justify-center overflow-hidden"></div>
+        <div>
+          <h2 class="text-sm sm:text-lg font-black text-white">Painel Administrativo — <span class="text-goldbrand-400">Sindarroz Eventos</span></h2>
+          <p class="text-[11px] text-emerald-200/80">Agenda, Contratos Salvos, Avaliações, Fotos e Empresa</p>
+        </div>
+      </div>
+      <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 border border-rose-500/40 text-xs font-bold text-rose-200 hover:text-white transition">
+        Sair / Voltar à Vitrine
+      </button>
+    </div>
+
+    <div class="flex overflow-x-auto gap-1.5 pb-1">
+      <button onclick="switchAdminTab('agenda')" id="admtab-agenda" class="admtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-goldbrand-400 text-emeraldbrand-950">📅 Agenda &amp; Reservas</button>
+      <button onclick="switchAdminTab('leads')" id="admtab-leads" class="admtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-emeraldbrand-900 text-emerald-100">🎯 Leads <span id="badge-leads-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-goldbrand-400 text-emeraldbrand-950 text-[10px]">0</span></button>
+      <button onclick="switchAdminTab('financeiro')" id="admtab-financeiro" class="admtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-emeraldbrand-900 text-emerald-100">💰 Financeiro</button>
+      <button onclick="switchAdminTab('checklist')" id="admtab-checklist" class="admtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-emeraldbrand-900 text-emerald-100">✅ Checklists</button>
+      <button onclick="switchAdminTab('contratos')" id="admtab-contratos" class="admtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-emeraldbrand-900 text-emerald-100">📄 Contratos Salvos</button>
+      <button onclick="switchAdminTab('avaliacoes')" id="admtab-avaliacoes" class="admtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-emeraldbrand-900 text-emerald-100">⭐ Avaliações <span id="badge-pending-rev" class="ml-1 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px]">0</span></button>
+      <button onclick="switchAdminTab('fotos')" id="admtab-fotos" class="admtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-emeraldbrand-900 text-emerald-100">📸 Fotos da Vitrine</button>
+      <button onclick="switchAdminTab('empresa')" id="admtab-empresa" class="admtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-emeraldbrand-900 text-emerald-100">⚙️ Empresa / Nuvem</button>
+    </div>
+
+    <!-- ABA AGENDA -->
+    <div id="admview-agenda" class="admview space-y-4">
+      <div class="bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl p-4 flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <h3 class="text-sm font-black text-white">Reservas &amp; Bloqueio de Datas</h3>
+          <p class="text-xs text-emerald-200/80">Toda reserva salva aqui aparece automaticamente como <strong>Reservada</strong> no calendário público.</p>
+        </div>
+        <button onclick="openBookingForm()" class="px-4 py-2 rounded-xl bg-goldbrand-400 hover:bg-goldbrand-500 text-emeraldbrand-950 text-xs font-black">+ Nova Reserva</button>
+      </div>
+      <div id="admin-bookings-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- ABA LEADS / PRÉ-RESERVAS -->
+    <div id="admview-leads" class="admview hidden space-y-4">
+      <div class="bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl p-4">
+        <h3 class="text-sm font-black text-white">🎯 Solicitações de Orçamento (Leads do Site)</h3>
+        <p class="text-xs text-emerald-200/80">Todo cliente que clicar em uma data livre e enviar o formulário aparece salvo aqui.</p>
+      </div>
+      <div id="admin-leads-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- ABA FINANCEIRO MENSAL & ANUAL -->
+    <div id="admview-financeiro" class="admview hidden space-y-4">
+      <div class="bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-black text-white">💰 Controle Financeiro (Mensal &amp; Anual)</h3>
+          <p class="text-xs text-emerald-200/80">Entradas de locações vs. despesas (água, luz, piscina, limpeza e manutenção)</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="sz-fin-mode" onchange="renderAdminFinance()" class="px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-xs font-bold text-goldbrand-400">
+            <option value="mensal">Visão Mensal</option>
+            <option value="anual">Visão Anual</option>
+          </select>
+          <input type="month" id="sz-fin-month" onchange="renderAdminFinance()" class="px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-xs text-white" />
+          <button onclick="openFinModal('entrada')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black">+ Entrada</button>
+          <button onclick="openFinModal('saida')" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-black">- Despesa</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-emeraldbrand-900 border border-emerald-500/40 rounded-2xl p-4">
+          <p class="text-xs text-emerald-200/80">Entradas no Período</p>
+          <p id="sz-fin-in" class="text-2xl font-black text-emerald-400 mt-1">R$ 0,00</p>
+        </div>
+        <div class="bg-emeraldbrand-900 border border-rose-500/40 rounded-2xl p-4">
+          <p class="text-xs text-emerald-200/80">Despesas no Período</p>
+          <p id="sz-fin-out" class="text-2xl font-black text-rose-400 mt-1">R$ 0,00</p>
+        </div>
+        <div class="bg-emeraldbrand-900 border border-goldbrand-400/40 rounded-2xl p-4">
+          <p class="text-xs text-emerald-200/80">Lucro Líquido</p>
+          <p id="sz-fin-net" class="text-2xl font-black text-goldbrand-400 mt-1">R$ 0,00</p>
+        </div>
+      </div>
+
+      <div class="bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl p-4 space-y-2">
+        <h4 class="text-xs font-black text-white">📈 Gráfico Anual: Entradas vs. Despesas</h4>
+        <div id="sz-fin-chart" class="h-40 flex items-end gap-2 pt-3 border-b border-emeraldbrand-800 overflow-x-auto"></div>
+      </div>
+
+      <div class="bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-emeraldbrand-950 text-emerald-200/80">
+              <tr>
+                <th class="py-3 px-4">Data</th>
+                <th class="py-3 px-4">Descrição</th>
+                <th class="py-3 px-4">Categoria</th>
+                <th class="py-3 px-4 text-right">Valor</th>
+                <th class="py-3 px-4 text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="sz-fin-tbody" class="divide-y divide-emeraldbrand-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA CHECKLIST DE ENTRADA E SAÍDA -->
+    <div id="admview-checklist" class="admview hidden space-y-4">
+      <div class="bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-black text-goldbrand-400">✅ Checklist de Entrada e Saída do Espaço</h3>
+        <form onsubmit="saveChecklistRecord(event)" class="space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <select id="chk-booking" class="px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white">
+              <option value="">-- Selecionar Reserva (Opcional) --</option>
+            </select>
+            <select id="chk-type" class="px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-goldbrand-400 font-bold">
+              <option value="Entrada (Entrega das Chaves)">Entrada (Entrega das Chaves)</option>
+              <option value="Saída (Vistoria Final)">Saída (Vistoria Final)</option>
+            </select>
+            <input type="text" id="chk-responsible" required placeholder="Nome do Cliente / Responsável *" class="px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <label class="flex items-center gap-2 bg-emeraldbrand-950 px-3 py-2 rounded-xl border border-emeraldbrand-800"><input type="checkbox" class="sz-chk-item" value="30 Jogos de Mesas e Cadeiras" checked /> 30 Mesas/Cadeiras</label>
+            <label class="flex items-center gap-2 bg-emeraldbrand-950 px-3 py-2 rounded-xl border border-emeraldbrand-800"><input type="checkbox" class="sz-chk-item" value="01 Cervejeira funcionando" checked /> Cervejeira</label>
+            <label class="flex items-center gap-2 bg-emeraldbrand-950 px-3 py-2 rounded-xl border border-emeraldbrand-800"><input type="checkbox" class="sz-chk-item" value="Fogão e Forno Industrial + Gás" checked /> Fogão/Forno/Gás</label>
+            <label class="flex items-center gap-2 bg-emeraldbrand-950 px-3 py-2 rounded-xl border border-emeraldbrand-800"><input type="checkbox" class="sz-chk-item" value="Piscina 7x4m limpa e aquecida" checked /> Piscina 7x4m</label>
+            <label class="flex items-center gap-2 bg-emeraldbrand-950 px-3 py-2 rounded-xl border border-emeraldbrand-800"><input type="checkbox" class="sz-chk-item" value="Churrasqueira e Pia" checked /> Churrasqueira/Pia</label>
+            <label class="flex items-center gap-2 bg-emeraldbrand-950 px-3 py-2 rounded-xl border border-emeraldbrand-800"><input type="checkbox" class="sz-chk-item" value="Banheiros Masc/Fem OK" checked /> Banheiros</label>
+            <label class="flex items-center gap-2 bg-emeraldbrand-950 px-3 py-2 rounded-xl border border-emeraldbrand-800"><input type="checkbox" class="sz-chk-item" value="Lixo recolhido no portão de correr" /> Lixo no Portão</label>
+            <label class="flex items-center gap-2 bg-emeraldbrand-950 px-3 py-2 rounded-xl border border-emeraldbrand-800"><input type="checkbox" class="sz-chk-item" value="Chaves entregues / devolvidas" checked /> Chaves</label>
+          </div>
+          <textarea id="chk-notes" rows="2" placeholder="Observações, avarias encontradas ou itens faltantes..." class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white"></textarea>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-goldbrand-400 hover:bg-goldbrand-500 text-emeraldbrand-950 font-black">Salvar Vistoria / Checklist</button>
+        </form>
+      </div>
+      <div id="admin-checklists-list" class="space-y-2.5"></div>
+    </div>
+
+    <!-- ABA CONTRATOS SALVOS -->
+    <div id="admview-contratos" class="admview hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 bg-emeraldbrand-900 border border-goldbrand-500/40 rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-black text-goldbrand-400">📄 Gerar &amp; Salvar Contrato (16 Cláusulas)</h3>
+          <form onsubmit="saveContractRecord(event)" class="space-y-2.5 text-xs">
+            <select id="ctr-booking-select" onchange="fillContractFromBooking(this.value)" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white">
+              <option value="">-- Puxar de uma Reserva ou preencher manual --</option>
+            </select>
+            <input type="text" id="ctr-name" required placeholder="Nome / Razão Social do Locatário *" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="ctr-doc" required placeholder="CPF / CNPJ *" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white font-mono" />
+              <input type="text" id="ctr-phone" required placeholder="Telefone *" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+            </div>
+            <input type="text" id="ctr-address" required placeholder="Endereço completo do Locatário *" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-[10px] text-emerald-200">Data Início</label><input type="date" id="ctr-start-date" required class="w-full px-2.5 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" /></div>
+              <div><label class="text-[10px] text-emerald-200">Data Término</label><input type="date" id="ctr-end-date" required class="w-full px-2.5 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="ctr-start-time" placeholder="Horário início (ex: 09:00)" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+              <input type="text" id="ctr-end-time" placeholder="Horário término (ex: 09:00)" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="ctr-event-type" required placeholder="Tipo de evento *" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+              <input type="number" id="ctr-guests" placeholder="Nº Convidados" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-[10px] text-emerald-200">Valor Total (R$)</label><input type="number" step="0.01" id="ctr-total" required oninput="recalcContractSplit()" class="w-full px-2.5 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-emerald-300 font-bold" /></div>
+              <div><label class="text-[10px] text-emerald-200">Sinal 50% (R$)</label><input type="number" step="0.01" id="ctr-signal" required class="w-full px-2.5 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-goldbrand-400 font-bold" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-[10px] text-emerald-200">Limite Saldo Restante</label><input type="date" id="ctr-balance-due" class="w-full px-2.5 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" /></div>
+              <div><label class="text-[10px] text-emerald-200">Testemunha (Opcional)</label><input type="text" id="ctr-witness" placeholder="Nome da testemunha" class="w-full px-2.5 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" /></div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-goldbrand-400 hover:bg-goldbrand-500 text-emeraldbrand-950 font-black">Salvar Contrato &amp; Gerar PDF</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-black text-white">Arquivo de Contratos por Locatário</h3>
+          <div id="admin-contracts-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA AVALIAÇÕES (MODERAÇÃO) -->
+    <div id="admview-avaliacoes" class="admview hidden space-y-4">
+      <div class="bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl p-4">
+        <h3 class="text-sm font-black text-white">⭐ Moderação de Avaliações &amp; Elogios</h3>
+        <p class="text-xs text-emerald-200/80">Aprove os depoimentos que deseja exibir na vitrine pública ou exclua os indesejados.</p>
+      </div>
+      <div id="admin-reviews-list" class="space-y-3"></div>
+    </div>
+
+    <!-- ABA FOTOS -->
+    <div id="admview-fotos" class="admview hidden space-y-4">
+      <div class="bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-black text-white">📸 Gerenciar Fotos da Vitrine</h3>
+          <p class="text-xs text-emerald-200/80">Envie fotos do espaço vazio e durante festas</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="upload-photo-cat" class="px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-xs text-white">
+            <option value="vazio">Espaço Vazio</option>
+            <option value="festa">Durante Festas</option>
+          </select>
+          <input type="text" id="upload-photo-title" placeholder="Legenda da foto" class="px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-xs text-white" />
+          <label class="px-4 py-2 rounded-xl bg-goldbrand-400 hover:bg-goldbrand-500 text-emeraldbrand-950 text-xs font-black cursor-pointer">
+            + Enviar Foto
+            <input type="file" accept="image/*" class="hidden" onchange="handleGalleryUpload(event)" />
+          </label>
+        </div>
+      </div>
+      <div id="admin-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+
+    <!-- ABA EMPRESA / LOGO -->
+    <div id="admview-empresa" class="admview hidden space-y-4">
+      <div class="max-w-xl bg-emeraldbrand-900 border border-goldbrand-500/40 rounded-2xl p-5 space-y-4">
+        <h3 class="text-sm sm:text-base font-black text-goldbrand-400">⚙️ Dados da Empresa, Logo &amp; PIN</h3>
+        <div class="flex items-center gap-4 bg-emeraldbrand-950 p-3 rounded-xl border border-emeraldbrand-800">
+          <div class="brand-logo-slot w-16 h-16 rounded-full border-2 border-goldbrand-400 bg-emeraldbrand-900 flex items-center justify-center overflow-hidden flex-shrink-0"></div>
+          <div class="space-y-1.5">
+            <p class="text-xs font-bold text-white">Logomarca Oficial (Sindarroz Eventos)</p>
+            <label class="inline-block px-3 py-1.5 rounded-lg bg-goldbrand-400 text-emeraldbrand-950 text-xs font-black cursor-pointer">
+              📸 Enviar Imagem da Logo
+              <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+            </label>
+          </div>
+        </div>
+
+        <form onsubmit="saveCompanySettings(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="block text-emerald-200 mb-1">Razão Social (Locador no Contrato)</label>
+            <input type="text" id="cfg-legal-name" required class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-emerald-200 mb-1">WhatsApp (somente números)</label>
+              <input type="text" id="cfg-phone" required class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white font-mono" />
+            </div>
+            <div>
+              <label class="block text-emerald-200 mb-1">CNPJ / CPF</label>
+              <input type="text" id="cfg-doc" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white font-mono" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-emerald-200 mb-1">Endereço Completo</label>
+            <input type="text" id="cfg-address" required class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+          </div>
+          <div>
+            <label class="block text-emerald-200 mb-1">Novo PIN Administrativo (mín. 4 dígitos)</label>
+            <input type="text" id="cfg-pin" inputmode="numeric" maxlength="8" placeholder="Deixe em branco para manter o atual" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white font-mono" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-goldbrand-400 hover:bg-goldbrand-500 text-emeraldbrand-950 font-black">Salvar Configurações</button>
+        </form>
+
+        <div class="pt-4 border-t border-emeraldbrand-800 space-y-3">
+          <h4 class="text-xs font-black text-goldbrand-400">☁️ Backup &amp; Sincronização (Supabase / JSON)</h4>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="exportSindarrozJSON()" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">⬇️ Baixar Backup JSON</button>
+            <label class="py-2 rounded-xl bg-emeraldbrand-800 text-white text-xs font-bold text-center cursor-pointer">
+              ⬆️ Importar JSON
+              <input type="file" accept=".json" class="hidden" onchange="importSindarrozJSON(event)" />
+            </label>
+          </div>
+          <div class="bg-emeraldbrand-950 border border-emeraldbrand-800 rounded-xl p-3 space-y-2 text-[11px]">
+            <p class="text-emerald-200">Para sincronizar celular + notebook na nuvem Supabase, execute este SQL no seu projeto:</p>
+            <pre id="sz-sql-box" class="bg-black/70 text-emerald-300 p-2 rounded-lg overflow-x-auto select-all font-mono">CREATE TABLE IF NOT EXISTS public.sindarroz_sync (
+  id TEXT PRIMARY KEY,
+  payload JSONB NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+ALTER TABLE public.sindarroz_sync ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Acesso sindarroz" ON public.sindarroz_sync FOR ALL USING (true) WITH CHECK (true);</pre>
+            <button type="button" onclick="copySzSql()" class="px-3 py-1 rounded-lg bg-goldbrand-400 text-emeraldbrand-950 font-black">📋 Copiar SQL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODAL PRÉ-RESERVA / ORÇAMENTO RÁPIDO ==================== -->
+  <div id="modal-quote" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-emeraldbrand-900 border border-goldbrand-400/50 rounded-2xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-emeraldbrand-800 pb-2">
+        <h3 class="text-base font-black text-goldbrand-400">📅 Consultar Orçamento</h3>
+        <button onclick="closeModal('modal-quote')" class="text-emerald-200 hover:text-white">✕</button>
+      </div>
+      <form onsubmit="submitPublicQuote(event)" class="space-y-3 text-xs">
+        <input type="text" id="qt-name" required placeholder="Seu Nome Completo *" class="w-full px-3 py-2.5 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+        <input type="text" id="qt-phone" required placeholder="Seu WhatsApp *" class="w-full px-3 py-2.5 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-[10px] text-emerald-200">Data Desejada</label><input type="date" id="qt-date" required class="w-full px-2.5 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" /></div>
+          <div><label class="text-[10px] text-emerald-200">Qtd. Pessoas</label><input type="number" id="qt-guests" placeholder="Ex: 80" class="w-full px-2.5 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" /></div>
+        </div>
+        <input type="text" id="qt-event" required placeholder="Tipo de Evento (ex: Aniversário, Casamento)" class="w-full px-3 py-2.5 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm">Enviar Pedido &amp; Abrir WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL LANÇAMENTO FINANCEIRO ==================== -->
+  <div id="modal-sz-fin" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-emeraldbrand-900 border border-goldbrand-400/50 rounded-2xl w-full max-w-sm p-5 space-y-3">
+      <div class="flex items-center justify-between border-b border-emeraldbrand-800 pb-2">
+        <h3 id="sz-fin-modal-title" class="text-sm font-black text-goldbrand-400">Novo Lançamento</h3>
+        <button onclick="closeModal('modal-sz-fin')" class="text-emerald-200 hover:text-white">✕</button>
+      </div>
+      <form onsubmit="saveFinRecord(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="sz-fin-type" value="entrada" />
+        <input type="text" id="sz-fin-desc" required placeholder="Descrição (ex: Sinal Locação / Energia / Piscina)" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+        <input type="number" step="0.01" id="sz-fin-amount" required placeholder="Valor (R$)" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+        <input type="date" id="sz-fin-date" required class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+        <select id="sz-fin-cat" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white">
+          <option value="Locação / Sinal">Locação / Sinal</option>
+          <option value="Saldo Locação">Saldo Locação</option>
+          <option value="Água / Luz / Internet">Água / Luz / Internet</option>
+          <option value="Limpeza & Piscina">Limpeza &amp; Piscina</option>
+          <option value="Manutenção / Compras">Manutenção / Compras</option>
+        </select>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-goldbrand-400 text-emeraldbrand-950 font-black">Salvar Lançamento</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL RESERVA ==================== -->
+  <div id="modal-booking" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-emeraldbrand-900 border border-goldbrand-400/50 rounded-2xl w-full max-w-lg p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-emeraldbrand-800 pb-3">
+        <h3 class="text-base font-black text-goldbrand-400">Nova / Editar Reserva</h3>
+        <button onclick="closeModal('modal-booking')" class="text-emerald-200 hover:text-white">✕</button>
+      </div>
+      <form onsubmit="saveBooking(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="bk-id" />
+        <input type="text" id="bk-client" required placeholder="Nome do Cliente / Empresa *" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="bk-doc" placeholder="CPF / CNPJ" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white font-mono" />
+          <input type="text" id="bk-phone" required placeholder="Telefone / WhatsApp *" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-[10px] text-emerald-200">Data Início *</label><input type="date" id="bk-date" required class="w-full px-2.5 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" /></div>
+          <div><label class="text-[10px] text-emerald-200">Data Término</label><input type="date" id="bk-end-date" class="w-full px-2.5 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="bk-event" placeholder="Tipo de Evento (ex: Casamento)" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+          <input type="number" step="0.01" id="bk-total" placeholder="Valor Total (R$)" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="number" step="0.01" id="bk-signal" placeholder="Sinal Pago (R$)" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-emerald-300" />
+          <input type="number" step="0.01" id="bk-deposit" placeholder="Caução (R$)" class="w-full px-3 py-2 rounded-xl bg-emeraldbrand-950 border border-emeraldbrand-700 text-goldbrand-400" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-booking')" class="px-4 py-2 rounded-xl bg-emeraldbrand-800 text-emerald-100 font-bold">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-goldbrand-400 text-emeraldbrand-950 font-black">Salvar Reserva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL IMPRESSÃO CONTRATO ==================== -->
+  <div id="modal-contract-print" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="bg-emeraldbrand-900 border border-goldbrand-400/50 rounded-2xl w-full max-w-4xl max-h-[94vh] flex flex-col">
+      <div class="px-5 py-3 border-b border-emeraldbrand-800 flex items-center justify-between no-print">
+        <span class="text-sm font-black text-goldbrand-400">Contrato Oficial de Locação (PDF / Impressão)</span>
+        <div class="flex gap-2">
+          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-goldbrand-400 text-emeraldbrand-950 text-xs font-black">🖨️ Imprimir / Salvar PDF</button>
+          <button onclick="closeModal('modal-contract-print')" class="px-3 py-1.5 rounded-xl bg-emeraldbrand-800 text-white text-xs font-bold">✕</button>
+        </div>
+      </div>
+      <div id="contract-print-area" class="p-6 sm:p-8 bg-white text-slate-900 overflow-y-auto space-y-3 text-xs leading-relaxed rounded-b-2xl"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'sindarroz_eventos_app_v2';
+    const INSTAGRAM_URL = 'https://www.instagram.com/sindarrozeventos?bqrl=MWN2czJscjBma3ZvaA==';
+
+    const defaultState = {
+      adminPin: '1234',
+      logoDataUrl: '',
+      company: {
+        name: 'Sindarroz Eventos',
+        legalName: 'SINDARROZ – Sindicato da Indústria de Arroz de Minas Gerais',
+        phone: '34997729027',
+        doc: '',
+        address: 'Rua República da Síria, 510 - Bairro Tibery - Uberlândia - MG'
+      },
+      gallery: [
+        { id: 'g1', category: 'vazio', title: 'Salão Coberto Amplo & Estrutura', url: 'https://placehold.co/800x520/04331b/f5c518?text=Salao+Coberto+Amplo' },
+        { id: 'g2', category: 'vazio', title: 'Piscina Grande 7x4m Aquecida', url: 'https://placehold.co/800x520/064e2a/f5c518?text=Piscina+7x4m+Aquecida' },
+        { id: 'g3', category: 'festa', title: 'Área Aberta p/ Brinquedos & Festas', url: 'https://placehold.co/800x520/021f10/f5c518?text=Area+Aberta+e+Festas' }
+      ],
+      bookings: [],
+      contracts: [],
+      leads: [],
+      finance: [],
+      checklists: [],
+      reviews: [
+        { id: 'r1', author: 'Família Oliveira', rating: 5, event: 'Aniversário Infantil', comment: 'Espaço maravilhoso, muito amplo! Deu para colocar futebol de sabão e pula-pula tranquilamente, e a piscina 7x4 aquecida fez sucesso.', status: 'approved', date: '2026-11-10' }
+      ]
+    };
+
+    let state = loadState();
+    let calDate = new Date();
+    let galleryFilter = 'TODAS';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const p = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...p,
+          company: { ...defaultState.company, ...(p.company || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function formatCurrency(v) {
+      return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return '—';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function showToast(msg, isErr = false) {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl border text-xs font-bold ${isErr ? 'bg-rose-950 border-rose-500 text-rose-100' : 'bg-emeraldbrand-900 border-goldbrand-400 text-white'}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function renderBrandLogos() {
+      const fallbackSvg = `<svg viewBox="0 0 200 200" class="w-full h-full">
+        <defs>
+          <radialGradient id="szGreenBg" cx="50%" cy="40%" r="65%">
+            <stop offset="0%" stop-color="#0b6b3a"/>
+            <stop offset="65%" stop-color="#04331b"/>
+            <stop offset="100%" stop-color="#01180b"/>
+          </radialGradient>
+          <linearGradient id="szGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff1a8"/>
+            <stop offset="45%" stop-color="#f5c518"/>
+            <stop offset="100%" stop-color="#b3820c"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="200" fill="url(#szGreenBg)"/>
+        <path d="M-10 175 Q90 140 210 165 L210 210 L-10 210 Z" fill="#064e2a" opacity="0.65"/>
+        <circle cx="100" cy="100" r="93" fill="none" stroke="url(#szGold)" stroke-width="6"/>
+        <circle cx="100" cy="100" r="87" fill="none" stroke="#f5c518" stroke-width="1.2" opacity="0.55"/>
+        <!-- Ramo de arroz dourado -->
+        <g fill="url(#szGold)">
+          <path d="M74 68 Q94 28 148 34" fill="none" stroke="url(#szGold)" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="86" cy="48" rx="6" ry="2.5" transform="rotate(-65 86 48)"/>
+          <ellipse cx="96" cy="39" rx="6.5" ry="2.6" transform="rotate(-55 96 39)"/>
+          <ellipse cx="108" cy="33" rx="6.5" ry="2.6" transform="rotate(-40 108 33)"/>
+          <ellipse cx="121" cy="29" rx="6.5" ry="2.6" transform="rotate(-25 121 29)"/>
+          <ellipse cx="134" cy="29" rx="6" ry="2.4" transform="rotate(-10 134 29)"/>
+          <ellipse cx="98" cy="52" rx="6" ry="2.4" transform="rotate(-20 98 52)"/>
+          <ellipse cx="111" cy="44" rx="6.5" ry="2.5" transform="rotate(-10 111 44)"/>
+          <ellipse cx="125" cy="40" rx="6.5" ry="2.5" transform="rotate(5 125 40)"/>
+          <ellipse cx="138" cy="39" rx="6" ry="2.3" transform="rotate(15 138 39)"/>
+        </g>
+        <!-- Texto principal -->
+        <text x="100" y="96" text-anchor="middle" fill="#ffffff" font-size="34" font-weight="900" font-family="Inter, sans-serif" letter-spacing="-0.5">Sindarroz</text>
+        <!-- Raios dourados laterais -->
+        <g fill="url(#szGold)">
+          <polygon points="24,112 38,118 35,122"/>
+          <polygon points="20,124 36,124 36,128"/>
+          <polygon points="26,136 39,129 41,133"/>
+          <polygon points="176,112 162,118 165,122"/>
+          <polygon points="180,124 164,124 164,128"/>
+          <polygon points="174,136 161,129 159,133"/>
+        </g>
+        <text x="100" y="131" text-anchor="middle" fill="url(#szGold)" font-size="36" font-weight="800" font-style="italic" font-family="Georgia, 'Times New Roman', serif">Eventos</text>
+        <text x="100" y="152" text-anchor="middle" fill="#ffffff" font-size="10.2" font-weight="800" font-family="Inter, sans-serif" letter-spacing="0.4">SEU EVENTO EM BOAS MÃOS!</text>
+        <path d="M52 166 Q100 158 148 166" fill="none" stroke="url(#szGold)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`;
+      document.querySelectorAll('.brand-logo-slot').forEach(slot => {
+        if (state.logoDataUrl) {
+          slot.innerHTML = `<img src="${state.logoDataUrl}" alt="Sindarroz Eventos" class="w-full h-full object-cover" />`;
+        } else {
+          slot.innerHTML = fallbackSvg;
+        }
+      });
+      const fl = document.getElementById('footer-legal-name');
+      const fa = document.getElementById('footer-address');
+      const ma = document.getElementById('map-address-label');
+      if (fl) fl.textContent = state.company.legalName;
+      if (fa) fa.textContent = `${state.company.address} • WhatsApp: ${state.company.phone}`;
+      if (ma) ma.textContent = state.company.address;
+    }
+
+    function openMapsRoute(provider) {
+      const addr = encodeURIComponent(state.company.address || 'Sindarroz Eventos Uberlândia MG');
+      const url = provider === 'waze'
+        ? `https://waze.com/ul?q=${addr}&navigate=yes`
+        : `https://www.google.com/maps/search/?api=1&query=${addr}`;
+      window.open(url, '_blank');
+    }
+
+    function openQuoteModal(dateIso) {
+      document.getElementById('qt-date').value = dateIso || '';
+      openModal('modal-quote');
+    }
+
+    function submitPublicQuote(e) {
+      e.preventDefault();
+      const lead = {
+        id: 'LD-' + Date.now(),
+        name: document.getElementById('qt-name').value.trim(),
+        phone: document.getElementById('qt-phone').value.trim(),
+        date: document.getElementById('qt-date').value,
+        guests: document.getElementById('qt-guests').value || '—',
+        event: document.getElementById('qt-event').value.trim(),
+        createdAt: new Date().toISOString().split('T')[0]
+      };
+      if (!Array.isArray(state.leads)) state.leads = [];
+      state.leads.unshift(lead);
+      saveState();
+      closeModal('modal-quote');
+      e.target.reset();
+      showToast('Pedido salvo! Abrindo WhatsApp...');
+      const waPhone = String(state.company.phone || '34997729027').replace(/\D/g, '');
+      const wa = waPhone.startsWith('55') ? waPhone : `55${waPhone}`;
+      const msg = `Olá! Me chamo *${lead.name}* (${lead.phone}). Vim pelo site do *Sindarroz Eventos* e gostaria de orçamento para *${lead.event}* no dia *${formatDateBR(lead.date)}* (estimativa: ${lead.guests} pessoas).`;
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Galeria
+    function setGalleryFilter(cat) {
+      galleryFilter = cat;
+      ['TODAS', 'vazio', 'festa'].forEach(k => {
+        const b = document.getElementById(`gal-btn-${k}`);
+        if (!b) return;
+        b.className = k === cat
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-goldbrand-400 text-emeraldbrand-950'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-emerald-100 hover:text-white';
+      });
+      renderPublicGallery();
+    }
+
+    function renderPublicGallery() {
+      const grid = document.getElementById('public-gallery-grid');
+      if (!grid) return;
+      const items = state.gallery.filter(g => galleryFilter === 'TODAS' || g.category === galleryFilter);
+      grid.innerHTML = items.map(g => `
+        <div class="bg-emeraldbrand-950 border border-goldbrand-500/30 rounded-2xl overflow-hidden shadow-lg">
+          <img src="${g.url}" alt="${escapeHtml(g.title)}" class="w-full h-56 object-cover" />
+          <div class="p-3 flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-white truncate">${escapeHtml(g.title)}</p>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-goldbrand-400/20 text-goldbrand-400">${g.category === 'vazio' ? 'Espaço Vazio' : 'Festa'}</span>
+          </div>
+        </div>
+      `).join('') || `<p class="col-span-full text-center text-xs text-emerald-200/70">Nenhuma foto nesta categoria.</p>`;
+    }
+
+    // Calendário Público
+    function changeCalMonth(delta) {
+      calDate.setMonth(calDate.getMonth() + delta);
+      renderPublicCalendar();
+    }
+
+    function isDateReserved(iso) {
+      return state.bookings.some(b => {
+        const end = b.endDate || b.date;
+        return iso >= b.date && iso <= end;
+      });
+    }
+
+    function renderPublicCalendar() {
+      const year = calDate.getFullYear();
+      const month = calDate.getMonth();
+      const label = document.getElementById('cal-month-label');
+      const grid = document.getElementById('public-calendar-grid');
+      if (!label || !grid) return;
+
+      label.textContent = calDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const reserved = isDateReserved(iso);
+        if (reserved) {
+          html += `<div class="py-2.5 sm:py-3 rounded-xl bg-rose-600/70 text-white/90 text-center text-xs sm:text-sm font-bold cursor-not-allowed" title="Data reservada">${d}</div>`;
+        } else {
+          html += `<button onclick="openQuoteModal('${iso}')" class="py-2.5 sm:py-3 rounded-xl bg-emerald-600/70 hover:bg-goldbrand-400 hover:text-emeraldbrand-950 text-white text-center text-xs sm:text-sm font-bold transition">${d}</button>`;
+        }
+      }
+      grid.innerHTML = html;
+    }
+
+    // Avaliações Públicas (somente aprovadas)
+    function renderPublicReviews() {
+      const list = document.getElementById('public-reviews-list');
+      const summary = document.getElementById('public-reviews-summary');
+      const approved = (state.reviews || []).filter(r => r.status === 'approved');
+      if (summary) {
+        if (approved.length) {
+          const avg = (approved.reduce((a, b) => a + Number(b.rating), 0) / approved.length).toFixed(1);
+          summary.textContent = `Nota média: ⭐ ${avg} (${approved.length} avaliação(ões) verificada(s))`;
+        } else {
+          summary.textContent = 'Seja o primeiro a deixar sua avaliação!';
+        }
+      }
+      if (!list) return;
+      list.innerHTML = approved.map(r => `
+        <div class="bg-emeraldbrand-900 border border-goldbrand-500/30 rounded-2xl p-4 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm font-bold text-white">${escapeHtml(r.author)} <span class="text-xs font-normal text-emerald-200/70">• ${escapeHtml(r.event || 'Evento')}</span></p>
+            <span class="text-xs text-goldbrand-400">${'⭐'.repeat(Number(r.rating || 5))}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-emerald-100/90">${escapeHtml(r.comment)}</p>
+        </div>
+      `).join('') || `<p class="text-xs text-emerald-200/70">Nenhuma avaliação publicada ainda.</p>`;
+    }
+
+    function submitPublicReview(e) {
+      e.preventDefault();
+      state.reviews.unshift({
+        id: 'REV-' + Date.now(),
+        author: document.getElementById('rev-author').value.trim(),
+        rating: Number(document.getElementById('rev-rating').value) || 5,
+        event: document.getElementById('rev-event').value.trim(),
+        comment: document.getElementById('rev-comment').value.trim(),
+        status: 'pending',
+        date: new Date().toISOString().split('T')[0]
+      });
+      saveState();
+      e.target.reset();
+      showToast('Obrigado! Sua avaliação foi enviada e aguarda aprovação.');
+      renderAdminReviews();
+    }
+
+    // Admin Auth
+    function openAdminLogin() {
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-pin-error').classList.add('hidden');
+      openModal('modal-admin-login');
+    }
+
+    function loginAdmin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin !== state.adminPin) {
+        document.getElementById('admin-pin-error').classList.remove('hidden');
+        return;
+      }
+      closeModal('modal-admin-login');
+      document.getElementById('public-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      renderAdminAll();
+    }
+
+    function logoutAdmin() {
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('public-view').classList.remove('hidden');
+      renderPublicAll();
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admview').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`admview-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.admtab').forEach(b => {
+        b.className = 'admtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-emeraldbrand-900 text-emerald-100';
+      });
+      document.getElementById(`admtab-${tab}`).className = 'admtab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-goldbrand-400 text-emeraldbrand-950';
+      renderAdminAll();
+    }
+
+    // Admin Reservas
+    function openBookingForm(id = null) {
+      document.getElementById('bk-id').value = id || '';
+      if (id) {
+        const b = state.bookings.find(x => x.id === id);
+        if (!b) return;
+        document.getElementById('bk-client').value = b.client;
+        document.getElementById('bk-doc').value = b.doc || '';
+        document.getElementById('bk-phone').value = b.phone || '';
+        document.getElementById('bk-date').value = b.date;
+        document.getElementById('bk-end-date').value = b.endDate || '';
+        document.getElementById('bk-event').value = b.event || '';
+        document.getElementById('bk-total').value = b.total || '';
+        document.getElementById('bk-signal').value = b.signal || '';
+        document.getElementById('bk-deposit').value = b.deposit || '';
+      } else {
+        ['bk-client', 'bk-doc', 'bk-phone', 'bk-date', 'bk-end-date', 'bk-event', 'bk-total', 'bk-signal', 'bk-deposit'].forEach(i => document.getElementById(i).value = '');
+      }
+      openModal('modal-booking');
+    }
+
+    function saveBooking(e) {
+      e.preventDefault();
+      const id = document.getElementById('bk-id').value;
+      const obj = {
+        id: id || 'BK-' + Date.now(),
+        client: document.getElementById('bk-client').value.trim(),
+        doc: document.getElementById('bk-doc').value.trim(),
+        phone: document.getElementById('bk-phone').value.trim(),
+        date: document.getElementById('bk-date').value,
+        endDate: document.getElementById('bk-end-date').value || document.getElementById('bk-date').value,
+        event: document.getElementById('bk-event').value.trim(),
+        total: parseFloat(document.getElementById('bk-total').value) || 0,
+        signal: parseFloat(document.getElementById('bk-signal').value) || 0,
+        deposit: parseFloat(document.getElementById('bk-deposit').value) || 0
+      };
+      if (id) {
+        const idx = state.bookings.findIndex(x => x.id === id);
+        if (idx >= 0) state.bookings[idx] = obj;
+      } else {
+        state.bookings.unshift(obj);
+      }
+      saveState();
+      closeModal('modal-booking');
+      renderAdminAll();
+      renderPublicCalendar();
+      showToast('Reserva salva e data bloqueada no calendário!');
+    }
+
+    function deleteBooking(id) {
+      state.bookings = state.bookings.filter(x => x.id !== id);
+      saveState();
+      renderAdminAll();
+      renderPublicCalendar();
+      showToast('Reserva removida.');
+    }
+
+    function renderAdminBookings() {
+      const box = document.getElementById('admin-bookings-list');
+      if (!box) return;
+      box.innerHTML = state.bookings.map(b => `
+        <div class="bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex justify-between items-start gap-2">
+            <div>
+              <h4 class="text-sm font-black text-white">${escapeHtml(b.client)}</h4>
+              <p class="text-emerald-200/80">${escapeHtml(b.event || 'Evento')} • ${formatDateBR(b.date)} até ${formatDateBR(b.endDate)}</p>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 font-bold">${formatCurrency(b.total)}</span>
+          </div>
+          <p class="text-emerald-100/80">Sinal: <strong>${formatCurrency(b.signal)}</strong> • Saldo: <strong class="text-goldbrand-400">${formatCurrency(Math.max(0, b.total - b.signal))}</strong> • Caução: ${formatCurrency(b.deposit)}</p>
+          <div class="flex gap-2 pt-2 border-t border-emeraldbrand-800">
+            <button onclick="openBookingForm('${b.id}')" class="px-3 py-1 rounded-lg bg-emeraldbrand-800 text-white font-bold">Editar</button>
+            <button onclick="deleteBooking('${b.id}')" class="px-3 py-1 rounded-lg bg-rose-600/20 text-rose-300 font-bold">Excluir</button>
+          </div>
+        </div>
+      `).join('') || `<p class="col-span-full text-xs text-emerald-200/70">Nenhuma reserva cadastrada ainda.</p>`;
+    }
+
+    // Admin Contratos
+    function recalcContractSplit() {
+      const total = parseFloat(document.getElementById('ctr-total').value) || 0;
+      document.getElementById('ctr-signal').value = (total * 0.5).toFixed(2);
+    }
+
+    function fillContractFromBooking(id) {
+      const b = state.bookings.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('ctr-name').value = b.client;
+      document.getElementById('ctr-doc').value = b.doc || '';
+      document.getElementById('ctr-phone').value = b.phone || '';
+      document.getElementById('ctr-start-date').value = b.date;
+      document.getElementById('ctr-end-date').value = b.endDate || b.date;
+      document.getElementById('ctr-event-type').value = b.event || '';
+      document.getElementById('ctr-total').value = b.total || '';
+      document.getElementById('ctr-signal').value = b.signal || ((b.total || 0) * 0.5).toFixed(2);
+    }
+
+    function saveContractRecord(e) {
+      e.preventDefault();
+      const total = parseFloat(document.getElementById('ctr-total').value) || 0;
+      const signal = parseFloat(document.getElementById('ctr-signal').value) || 0;
+      const rec = {
+        id: 'CTR-' + String(state.contracts.length + 1).padStart(3, '0'),
+        name: document.getElementById('ctr-name').value.trim(),
+        doc: document.getElementById('ctr-doc').value.trim(),
+        phone: document.getElementById('ctr-phone').value.trim(),
+        address: document.getElementById('ctr-address').value.trim(),
+        startDate: document.getElementById('ctr-start-date').value,
+        endDate: document.getElementById('ctr-end-date').value,
+        startTime: document.getElementById('ctr-start-time').value.trim() || '09:00',
+        endTime: document.getElementById('ctr-end-time').value.trim() || '09:00',
+        eventType: document.getElementById('ctr-event-type').value.trim(),
+        guests: document.getElementById('ctr-guests').value || '—',
+        total,
+        signal,
+        balance: Math.max(0, total - signal),
+        balanceDue: document.getElementById('ctr-balance-due').value,
+        witness: document.getElementById('ctr-witness').value.trim()
+      };
+      state.contracts.unshift(rec);
+      saveState();
+      e.target.reset();
+      renderAdminContracts();
+      showToast(`Contrato ${rec.id} salvo!`);
+      printContract(rec.id);
+    }
+
+    function renderAdminContracts() {
+      const sel = document.getElementById('ctr-booking-select');
+      if (sel) {
+        sel.innerHTML = `<option value="">-- Puxar de uma Reserva ou preencher manual --</option>` +
+          state.bookings.map(b => `<option value="${b.id}">${escapeHtml(b.client)} — ${formatDateBR(b.date)}</option>`).join('');
+      }
+      const list = document.getElementById('admin-contracts-list');
+      if (!list) return;
+      list.innerHTML = state.contracts.map(c => `
+        <div class="bg-emeraldbrand-950 border border-emeraldbrand-800 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <p class="font-bold text-white">${c.id} • ${escapeHtml(c.name)}</p>
+            <p class="text-emerald-200/75">${formatDateBR(c.startDate)} a ${formatDateBR(c.endDate)} • ${formatCurrency(c.total)}</p>
+          </div>
+          <button onclick="printContract('${c.id}')" class="px-3 py-1.5 rounded-lg bg-goldbrand-400 text-emeraldbrand-950 font-black">PDF</button>
+        </div>
+      `).join('') || `<p class="text-xs text-emerald-200/70">Nenhum contrato gerado ainda.</p>`;
+    }
+
+    function printContract(id) {
+      const c = state.contracts.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('contract-print-area').innerHTML = `
+        <div class="text-center border-b-2 border-emerald-900 pb-3">
+          <h2 class="text-lg font-black uppercase text-emerald-950">CONTRATO DE LOCAÇÃO DO ESPAÇO PARA EVENTOS</h2>
+          <p class="text-sm font-extrabold text-emerald-800">${escapeHtml(state.company.name)}</p>
+          <p class="text-xs font-semibold text-slate-600">${escapeHtml(state.company.legalName)} • WhatsApp: ${escapeHtml(state.company.phone)}</p>
+        </div>
+        <p>Pelo presente instrumento particular, de um lado:</p>
+        <p><strong>LOCADOR:</strong> ${escapeHtml(state.company.legalName)}, doravante denominado LOCADOR${state.company.doc ? `, CNPJ/CPF: ${escapeHtml(state.company.doc)}` : ''}, situado em ${escapeHtml(state.company.address)}.</p>
+        <p>e, de outro lado:</p>
+        <p><strong>LOCATÁRIO:</strong> ${escapeHtml(c.name)}<br/><strong>CPF/CNPJ:</strong> ${escapeHtml(c.doc)}<br/><strong>Endereço:</strong> ${escapeHtml(c.address)}<br/><strong>Telefone:</strong> ${escapeHtml(c.phone)}</p>
+        <p>têm entre si justo e contratado o presente Contrato de Locação de Espaço para Eventos, mediante as cláusulas e condições abaixo.</p>
+
+        <p><strong>CLÁUSULA 1ª – DO OBJETO</strong><br/>
+        O presente contrato tem por objeto a locação do espaço denominado <strong>SINDARROZ EVENTOS</strong>, destinado à realização de evento de caráter particular, familiar, social ou corporativo, conforme data e condições estabelecidas neste contrato.<br/>
+        • <strong>Data do evento:</strong> ${formatDateBR(c.startDate)} a ${formatDateBR(c.endDate)}<br/>
+        • <strong>Horário de início:</strong> ${escapeHtml(c.startTime)}<br/>
+        • <strong>Horário de término:</strong> ${escapeHtml(c.endTime)}<br/>
+        • <strong>Tipo de evento:</strong> ${escapeHtml(c.eventType)}<br/>
+        • <strong>Número estimado de convidados:</strong> ${escapeHtml(c.guests)} pessoas</p>
+
+        <p><strong>CLÁUSULA 2ª – DA ESTRUTURA E DOS ITENS DISPONIBILIZADOS</strong><br/>
+        O LOCADOR disponibilizará ao LOCATÁRIO, durante o período contratado, a estrutura existente no espaço, composta por:<br/>
+        • 30 jogos de mesas com cadeiras novas;<br/>
+        • 01 freezer;<br/>
+        • 01 cervejeira;<br/>
+        • 01 forno industrial;<br/>
+        • 01 fogão industrial;<br/>
+        • 01 botijão de gás para utilização no fogão;<br/>
+        • 01 piscina de grande porte;<br/>
+        • 01 churrasqueira;<br/>
+        • Espaço amplo.<br/>
+        Os equipamentos, móveis e instalações deverão ser utilizados exclusivamente para a finalidade prevista neste contrato e deverão ser devolvidos nas mesmas condições em que foram disponibilizados.</p>
+
+        <p><strong>CLÁUSULA 3ª – DO VALOR E DA RESERVA DA DATA</strong><br/>
+        O valor total da locação será de: <strong>${formatCurrency(c.total)}</strong>.<br/>
+        Para confirmação da reserva, o LOCATÁRIO deverá efetuar o pagamento de 50% (cinquenta por cento) do valor total da locação, correspondente a: <strong>${formatCurrency(c.signal)}</strong>.<br/>
+        O pagamento dos 50% será considerado como confirmação e bloqueio da data, não sendo a data considerada reservada enquanto o pagamento não for realizado.<br/>
+        O saldo restante de 50% (cinquenta por cento), no valor de <strong>${formatCurrency(c.balance)}</strong>, deverá ser pago até <strong>${c.balanceDue ? formatDateBR(c.balanceDue) : 'a data acordada antes do evento'}</strong>.</p>
+
+        <p><strong>CLÁUSULA 4ª – DO CANCELAMENTO</strong><br/>
+        Em caso de desistência por parte do LOCATÁRIO após a confirmação da reserva, os valores pagos poderão ser retidos pelo LOCADOR, considerando que a data foi retirada da disponibilidade para outros interessados.<br/>
+        Eventuais alterações ou cancelamentos deverão ser comunicados ao LOCADOR com a maior antecedência possível e serão analisados conforme as condições acordadas entre as partes.</p>
+
+        <p><strong>CLÁUSULA 5ª – DA RESPONSABILIDADE PELO ESPAÇO</strong><br/>
+        O LOCATÁRIO será responsável pela conservação do salão, móveis, equipamentos, utensílios e demais instalações disponibilizadas durante o período da locação.<br/>
+        Qualquer dano, quebra, perda ou avaria causada pelo LOCATÁRIO, seus convidados, fornecedores ou prestadores de serviço será de responsabilidade do LOCATÁRIO, que deverá ressarcir o LOCADOR pelo prejuízo causado.</p>
+
+        <p><strong>CLÁUSULA 6ª – DA LIMPEZA E ORGANIZAÇÃO</strong><br/>
+        O LOCATÁRIO deverá entregar o espaço organizado ao término do evento, respeitando as condições estabelecidas pelo LOCADOR.<br/>
+        O lixo deverá ser devidamente acondicionado e colocado no local indicado pela administração.<br/>
+        O LOCATÁRIO deverá levar seus próprios itens de uso pessoal e de apoio ao evento, incluindo, quando necessários:<br/>
+        • Papel higiênico;<br/>
+        • Papel toalha ou toalha;<br/>
+        • Guardanapos;<br/>
+        • Produtos de higiene e limpeza de uso específico;<br/>
+        • Utensílios de cozinha necessários ao preparo e serviço dos alimentos;<br/>
+        • Demais materiais de consumo necessários para o evento.<br/>
+        <strong>DA LIMPEZA E DO DESCARTE DE RESÍDUOS</strong><br/>
+        O LOCATÁRIO compromete-se a manter o espaço limpo e organizado durante todo o período de utilização, sendo de sua responsabilidade recolher e acondicionar adequadamente todo o lixo produzido durante o evento, utilizando sacolas plásticas devidamente fechadas.<br/>
+        Ao término da locação, todas as sacolas de lixo deverão ser colocadas no local indicado pelo LOCADOR, próximo ao portão de correr, mantendo o ambiente limpo e organizado para a próxima utilização.<br/>
+        O descumprimento desta obrigação poderá acarretar cobrança de taxa adicional de limpeza, caso seja necessária a contratação de serviço extra.</p>
+
+        <p><strong>CLÁUSULA 7ª – DA UTILIZAÇÃO DA COZINHA E DOS EQUIPAMENTOS</strong><br/>
+        Os equipamentos da cozinha deverão ser utilizados de maneira adequada e somente para sua finalidade.<br/>
+        O LOCATÁRIO deverá observar todos os cuidados necessários durante a utilização do forno, fogão industrial, gás, cervejeira, churrasqueira e demais equipamentos.<br/>
+        É proibida qualquer alteração, desmontagem ou tentativa de reparo nos equipamentos disponibilizados.<br/>
+        Em caso de defeito, o LOCATÁRIO deverá comunicar imediatamente a administração do espaço.</p>
+
+        <p><strong>CLÁUSULA 8ª – DA PISCINA</strong><br/>
+        A utilização da piscina será de responsabilidade exclusiva do LOCATÁRIO e de seus convidados.<br/>
+        O LOCADOR não se responsabiliza por acidentes decorrentes de uso inadequado da piscina, desrespeito às regras de segurança ou falta de supervisão de crianças e adolescentes.<br/>
+        É expressamente recomendado que crianças permaneçam sob a supervisão de um adulto responsável durante todo o período de utilização da piscina.<br/>
+        É proibido utilizar objetos de vidro na área da piscina.</p>
+
+        <p><strong>CLÁUSULA 9ª – DAS PROIBIÇÕES</strong><br/>
+        Fica expressamente proibido no espaço do Sindarroz Eventos:<br/>
+        1. Realizar eventos com portaria ou cobrança de entrada/bilheteria;<br/>
+        2. Realizar eventos que envolvam venda de ingressos ou cobrança de acesso ao público;<br/>
+        3. Utilizar som automotivo dentro ou nas dependências do espaço;<br/>
+        4. Praticar atividades que possam causar danos à estrutura, aos equipamentos ou aos demais bens do LOCADOR;<br/>
+        5. Utilizar fogos de artifício ou materiais que ofereçam risco de incêndio sem autorização expressa do LOCADOR;<br/>
+        6. Retirar móveis, equipamentos ou objetos do espaço sem autorização;<br/>
+        7. Subloquear ou ceder o espaço para terceiros sem autorização do LOCADOR;<br/>
+        8. Realizar atividades diferentes daquelas informadas no momento da contratação sem autorização prévia;<br/>
+        9. Não é permitido colocar carros na parte de cerâmica do local.<br/>
+        O descumprimento das regras poderá resultar na interrupção imediata do evento, sem prejuízo da cobrança de eventuais danos e demais valores previstos neste contrato.</p>
+
+        <p><strong>CLÁUSULA 10ª – DA DECORAÇÃO</strong><br/>
+        A decoração do espaço deverá ser realizada sem causar danos às paredes, pisos, teto, portas, móveis ou demais instalações.<br/>
+        Não será permitida a utilização de materiais que possam danificar a pintura ou a estrutura do imóvel.<br/>
+        Ao término do evento, todos os materiais de decoração deverão ser retirados pelo LOCATÁRIO.</p>
+
+        <p><strong>CLÁUSULA 11ª – DO HORÁRIO</strong><br/>
+        O LOCATÁRIO deverá respeitar rigorosamente o horário contratado.<br/>
+        A permanência no espaço após o horário estabelecido dependerá de autorização prévia do LOCADOR e poderá gerar cobrança adicional.</p>
+
+        <p><strong>CLÁUSULA 12ª – DOS CONVIDADOS E FORNECEDORES</strong><br/>
+        O LOCATÁRIO será responsável pela conduta de seus convidados, fornecedores, músicos, garçons, decoradores e demais prestadores de serviço contratados para o evento.<br/>
+        Quaisquer danos causados por essas pessoas serão de responsabilidade do LOCATÁRIO.</p>
+
+        <p><strong>CLÁUSULA 13ª – DA SEGURANÇA</strong><br/>
+        O LOCATÁRIO deverá zelar pela segurança de seus convidados durante a realização do evento.<br/>
+        O LOCADOR não se responsabiliza por objetos pessoais, documentos, celulares, dinheiro, veículos ou quaisquer outros bens deixados no local.</p>
+
+        <p><strong>CLÁUSULA 14ª – DA ENTREGA DO ESPAÇO</strong><br/>
+        Após o término do evento, será realizada a conferência do espaço e dos equipamentos disponibilizados.<br/>
+        Constatados danos, perdas ou avarias, o LOCATÁRIO será comunicado e deverá efetuar o ressarcimento correspondente.</p>
+
+        <p><strong>CLÁUSULA 15ª – DO DESCUMPRIMENTO DO CONTRATO</strong><br/>
+        O descumprimento de qualquer das regras estabelecidas neste contrato poderá acarretar a interrupção do evento, sem prejuízo da responsabilidade do LOCATÁRIO pelos danos materiais eventualmente causados.</p>
+
+        <p><strong>CLÁUSULA 16ª – DA ACEITAÇÃO</strong><br/>
+        Ao assinar o presente contrato, o LOCATÁRIO declara ter conhecimento das condições de utilização do Sindarroz Eventos, comprometendo-se a cumprir integralmente todas as regras aqui estabelecidas.</p>
+
+        <div class="pt-4 mt-4 border-t border-slate-300 space-y-6">
+          <p>E, por estarem de acordo, as partes assinam o presente instrumento.</p>
+          <p><strong>Local:</strong> ${escapeHtml(state.company.address)} &nbsp;&nbsp; <strong>Data:</strong> ____/____/______</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 text-center">
+            <div class="border-t border-slate-800 pt-1.5">
+              <strong>LOCADOR - SINDARROZ EVENTOS</strong><br/>
+              <span class="text-[11px] text-slate-600">${escapeHtml(state.company.legalName)}</span>
+            </div>
+            <div class="border-t border-slate-800 pt-1.5">
+              <strong>LOCATÁRIO</strong><br/>
+              <span class="text-[11px] text-slate-600">${escapeHtml(c.name)} • CPF/CNPJ: ${escapeHtml(c.doc)}</span>
+            </div>
+          </div>
+          <div class="max-w-xs mx-auto pt-6 text-center border-t border-slate-800">
+            <strong>TESTEMUNHA 1</strong><br/>
+            <span class="text-[11px] text-slate-600">${c.witness ? escapeHtml(c.witness) : 'Nome / CPF'}</span>
+          </div>
+        </div>
+      `;
+      openModal('modal-contract-print');
+    }
+
+    function openWhatsAppQuote(dateIso) {
+      const waPhone = String(state.company.phone || '34997729027').replace(/\D/g, '');
+      const wa = waPhone.startsWith('55') ? waPhone : `55${waPhone}`;
+      const msg = dateIso
+        ? `Olá! Vim pelo site do *Sindarroz Eventos* e gostaria de um orçamento para o dia *${formatDateBR(dateIso)}*.`
+        : `Olá! Vim pelo site do *Sindarroz Eventos* e gostaria de solicitar um orçamento.`;
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function renderAdminLeads() {
+      const badge = document.getElementById('badge-leads-count');
+      const list = document.getElementById('admin-leads-list');
+      const leads = state.leads || [];
+      if (badge) badge.textContent = leads.length;
+      if (!list) return;
+      list.innerHTML = leads.map(l => `
+        <div class="bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl p-4 text-xs space-y-1.5">
+          <div class="flex justify-between items-start gap-2">
+            <p class="font-bold text-white">${escapeHtml(l.name)} <span class="text-emerald-200/70">• ${escapeHtml(l.phone)}</span></p>
+            <span class="text-goldbrand-400 font-bold">${formatDateBR(l.date)}</span>
+          </div>
+          <p class="text-emerald-100/85">${escapeHtml(l.event || 'Evento')} • Estimativa: ${escapeHtml(l.guests || '—')} pessoas</p>
+          <div class="flex gap-2 pt-2 border-t border-emeraldbrand-800">
+            <button onclick="deleteLead('${l.id}')" class="px-3 py-1 rounded-lg bg-rose-600/20 text-rose-300 font-bold">Excluir</button>
+          </div>
+        </div>
+      `).join('') || `<p class="col-span-full text-xs text-emerald-200/70">Nenhuma solicitação de orçamento recebida ainda.</p>`;
+    }
+
+    function deleteLead(id) {
+      state.leads = (state.leads || []).filter(l => l.id !== id);
+      saveState();
+      renderAdminLeads();
+      showToast('Lead removido.');
+    }
+
+    function openFinModal(type) {
+      document.getElementById('sz-fin-type').value = type;
+      document.getElementById('sz-fin-modal-title').textContent = type === 'entrada' ? 'Nova Entrada' : 'Nova Despesa';
+      document.getElementById('sz-fin-desc').value = '';
+      document.getElementById('sz-fin-amount').value = '';
+      document.getElementById('sz-fin-date').value = new Date().toISOString().split('T')[0];
+      openModal('modal-sz-fin');
+    }
+
+    function saveFinRecord(e) {
+      e.preventDefault();
+      if (!Array.isArray(state.finance)) state.finance = [];
+      state.finance.unshift({
+        id: 'FIN-' + Date.now(),
+        type: document.getElementById('sz-fin-type').value,
+        desc: document.getElementById('sz-fin-desc').value.trim(),
+        amount: parseFloat(document.getElementById('sz-fin-amount').value) || 0,
+        date: document.getElementById('sz-fin-date').value,
+        category: document.getElementById('sz-fin-cat').value
+      });
+      saveState();
+      closeModal('modal-sz-fin');
+      renderAdminFinance();
+      showToast('Lançamento financeiro salvo!');
+    }
+
+    function deleteFinRecord(id) {
+      state.finance = (state.finance || []).filter(f => f.id !== id);
+      saveState();
+      renderAdminFinance();
+      showToast('Lançamento removido.');
+    }
+
+    function renderAdminFinance() {
+      const modeEl = document.getElementById('sz-fin-mode');
+      const monthEl = document.getElementById('sz-fin-month');
+      if (monthEl && !monthEl.value) {
+        const now = new Date();
+        monthEl.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      }
+      const mode = modeEl ? modeEl.value : 'mensal';
+      const selMonth = monthEl ? monthEl.value : new Date().toISOString().slice(0, 7);
+      const selYear = selMonth.slice(0, 4);
+
+      const items = (state.finance || []).filter(f => {
+        if (!f.date) return false;
+        return mode === 'anual' ? f.date.startsWith(selYear) : f.date.startsWith(selMonth);
+      });
+
+      const totalIn = items.filter(f => f.type === 'entrada').reduce((a, b) => a + Number(b.amount || 0), 0);
+      const totalOut = items.filter(f => f.type === 'saida').reduce((a, b) => a + Number(b.amount || 0), 0);
+      const inEl = document.getElementById('sz-fin-in');
+      const outEl = document.getElementById('sz-fin-out');
+      const netEl = document.getElementById('sz-fin-net');
+      if (inEl) inEl.textContent = formatCurrency(totalIn);
+      if (outEl) outEl.textContent = formatCurrency(totalOut);
+      if (netEl) netEl.textContent = formatCurrency(totalIn - totalOut);
+
+      const chart = document.getElementById('sz-fin-chart');
+      if (chart) {
+        const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+        const data = months.map((label, i) => {
+          const prefix = `${selYear}-${String(i + 1).padStart(2, '0')}`;
+          const mItems = (state.finance || []).filter(f => (f.date || '').startsWith(prefix));
+          return {
+            label,
+            inc: mItems.filter(f => f.type === 'entrada').reduce((a, b) => a + Number(b.amount || 0), 0),
+            exp: mItems.filter(f => f.type === 'saida').reduce((a, b) => a + Number(b.amount || 0), 0)
+          };
+        });
+        const maxVal = Math.max(100, ...data.map(d => Math.max(d.inc, d.exp)));
+        chart.innerHTML = data.map(d => `
+          <div class="flex-1 min-w-[34px] flex flex-col items-center gap-1">
+            <div class="flex items-end gap-0.5 h-28">
+              <div title="Entradas ${d.label}: ${formatCurrency(d.inc)}" style="height:${Math.max(4, Math.round((d.inc / maxVal) * 100))}px" class="w-2.5 rounded-t bg-emerald-500"></div>
+              <div title="Saídas ${d.label}: ${formatCurrency(d.exp)}" style="height:${Math.max(4, Math.round((d.exp / maxVal) * 100))}px" class="w-2.5 rounded-t bg-rose-500"></div>
+            </div>
+            <span class="text-[10px] text-emerald-200/70">${d.label}</span>
+          </div>
+        `).join('');
+      }
+
+      const tbody = document.getElementById('sz-fin-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = items.map(f => `
+        <tr>
+          <td class="py-2.5 px-4 text-emerald-200/80">${formatDateBR(f.date)}</td>
+          <td class="py-2.5 px-4 font-bold text-white">${escapeHtml(f.desc)}</td>
+          <td class="py-2.5 px-4 text-emerald-200/80">${escapeHtml(f.category || '—')}</td>
+          <td class="py-2.5 px-4 text-right font-mono font-bold ${f.type === 'entrada' ? 'text-emerald-400' : 'text-rose-400'}">${f.type === 'entrada' ? '+' : '-'} ${formatCurrency(f.amount)}</td>
+          <td class="py-2.5 px-4 text-right"><button onclick="deleteFinRecord('${f.id}')" class="px-2 py-1 rounded bg-rose-600/20 text-rose-300 font-bold">✕</button></td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" class="py-6 text-center text-emerald-200/70">Nenhum lançamento neste período.</td></tr>`;
+    }
+
+    function saveChecklistRecord(e) {
+      e.preventDefault();
+      if (!Array.isArray(state.checklists)) state.checklists = [];
+      const items = Array.from(document.querySelectorAll('.sz-chk-item:checked')).map(el => el.value);
+      state.checklists.unshift({
+        id: 'CHK-' + Date.now(),
+        bookingId: document.getElementById('chk-booking').value,
+        type: document.getElementById('chk-type').value,
+        responsible: document.getElementById('chk-responsible').value.trim(),
+        items,
+        notes: document.getElementById('chk-notes').value.trim(),
+        date: new Date().toISOString().split('T')[0]
+      });
+      saveState();
+      e.target.reset();
+      renderAdminChecklists();
+      showToast('Vistoria / Checklist salvo!');
+    }
+
+    function renderAdminChecklists() {
+      const sel = document.getElementById('chk-booking');
+      if (sel) {
+        sel.innerHTML = `<option value="">-- Selecionar Reserva (Opcional) --</option>` +
+          (state.bookings || []).map(b => `<option value="${b.id}">${escapeHtml(b.client)} — ${formatDateBR(b.date)}</option>`).join('');
+      }
+      const list = document.getElementById('admin-checklists-list');
+      if (!list) return;
+      list.innerHTML = (state.checklists || []).map(c => `
+        <div class="bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl p-4 text-xs space-y-1">
+          <div class="flex justify-between font-bold text-white"><span>${escapeHtml(c.type)} — ${escapeHtml(c.responsible)}</span><span class="text-goldbrand-400">${formatDateBR(c.date)}</span></div>
+          <p class="text-emerald-200/80"><strong>Conferidos:</strong> ${(c.items || []).join(', ') || 'Nenhum'}</p>
+          ${c.notes ? `<p class="text-amber-300"><strong>Obs/Avarias:</strong> ${escapeHtml(c.notes)}</p>` : ''}
+        </div>
+      `).join('') || `<p class="text-xs text-emerald-200/70">Nenhuma vistoria registrada ainda.</p>`;
+    }
+
+    function renderAdminReviews() {
+      const pendingCount = (state.reviews || []).filter(r => r.status === 'pending').length;
+      const badge = document.getElementById('badge-pending-rev');
+      if (badge) badge.textContent = pendingCount;
+      const list = document.getElementById('admin-reviews-list');
+      if (!list) return;
+      list.innerHTML = (state.reviews || []).map(r => `
+        <div class="bg-emeraldbrand-900 border ${r.status === 'pending' ? 'border-amber-400/60' : 'border-emerald-600/40'} rounded-2xl p-4 text-xs space-y-2">
+          <div class="flex justify-between items-start gap-2">
+            <div>
+              <p class="font-bold text-white">${escapeHtml(r.author)} <span class="text-emerald-200/70">• ${escapeHtml(r.event || 'Evento')}</span></p>
+              <p class="text-goldbrand-400">${'⭐'.repeat(Number(r.rating || 5))}</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'pending' ? 'bg-amber-400/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">${r.status === 'pending' ? '⏳ Pendente' : '✓ Aprovada'}</span>
+          </div>
+          <p class="text-emerald-100/90">${escapeHtml(r.comment)}</p>
+          <div class="flex gap-2 pt-2 border-t border-emeraldbrand-800">
+            ${r.status === 'pending' ? `<button onclick="approveReview('${r.id}')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">✓ Aprovar</button>` : ''}
+            <button onclick="deleteReview('${r.id}')" class="px-3 py-1 rounded-lg bg-rose-600/20 text-rose-300 font-bold">Excluir</button>
+          </div>
+        </div>
+      `).join('') || `<p class="text-xs text-emerald-200/70">Nenhuma avaliação registrada.</p>`;
+    }
+
+    function approveReview(id) {
+      const r = (state.reviews || []).find(x => x.id === id);
+      if (!r) return;
+      r.status = 'approved';
+      saveState();
+      renderAdminReviews();
+      renderPublicReviews();
+      showToast('Avaliação aprovada e publicada na vitrine!');
+    }
+
+    function deleteReview(id) {
+      state.reviews = (state.reviews || []).filter(x => x.id !== id);
+      saveState();
+      renderAdminReviews();
+      renderPublicReviews();
+      showToast('Avaliação removida.');
+    }
+
+    function handleGalleryUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const cat = document.getElementById('upload-photo-cat').value || 'vazio';
+      const title = document.getElementById('upload-photo-title').value.trim() || 'Sindarroz Eventos';
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.gallery.unshift({ id: 'GAL-' + Date.now(), category: cat, title, url: ev.target.result });
+        saveState();
+        document.getElementById('upload-photo-title').value = '';
+        renderAdminGallery();
+        renderPublicGallery();
+        showToast('Foto adicionada à vitrine!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function deleteGalleryPhoto(id) {
+      state.gallery = state.gallery.filter(g => g.id !== id);
+      saveState();
+      renderAdminGallery();
+      renderPublicGallery();
+      showToast('Foto removida.');
+    }
+
+    function renderAdminGallery() {
+      const grid = document.getElementById('admin-gallery-grid');
+      if (!grid) return;
+      grid.innerHTML = state.gallery.map(g => `
+        <div class="bg-emeraldbrand-900 border border-emeraldbrand-700 rounded-2xl overflow-hidden text-xs">
+          <img src="${g.url}" alt="${escapeHtml(g.title)}" class="w-full h-44 object-cover" />
+          <div class="p-3 flex items-center justify-between gap-2">
+            <span class="font-bold text-white truncate">${escapeHtml(g.title)}</span>
+            <button onclick="deleteGalleryPhoto('${g.id}')" class="px-2 py-1 rounded bg-rose-600/20 text-rose-300 font-bold">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.logoDataUrl = ev.target.result;
+        saveState();
+        renderBrandLogos();
+        showToast('Logo oficial atualizada em todas as telas!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderAdminCompany() {
+      const ln = document.getElementById('cfg-legal-name');
+      const ph = document.getElementById('cfg-phone');
+      const dc = document.getElementById('cfg-doc');
+      const ad = document.getElementById('cfg-address');
+      if (ln) ln.value = state.company.legalName || '';
+      if (ph) ph.value = state.company.phone || '';
+      if (dc) dc.value = state.company.doc || '';
+      if (ad) ad.value = state.company.address || '';
+    }
+
+    function saveCompanySettings(e) {
+      e.preventDefault();
+      state.company.legalName = document.getElementById('cfg-legal-name').value.trim();
+      state.company.phone = document.getElementById('cfg-phone').value.trim();
+      state.company.doc = document.getElementById('cfg-doc').value.trim();
+      state.company.address = document.getElementById('cfg-address').value.trim();
+      const newPin = document.getElementById('cfg-pin').value.trim();
+      if (newPin.length >= 4) {
+        state.adminPin = newPin;
+        document.getElementById('cfg-pin').value = '';
+      }
+      saveState();
+      renderBrandLogos();
+      showToast('Configurações salvas!');
+    }
+
+    function renderPublicAll() {
+      renderBrandLogos();
+      renderPublicGallery();
+      renderPublicCalendar();
+      renderPublicReviews();
+    }
+
+    function exportSindarrozJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-sindarroz-eventos.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup baixado!');
+    }
+
+    function importSindarrozJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          state = { ...defaultState, ...JSON.parse(ev.target.result) };
+          saveState();
+          renderPublicAll();
+          renderAdminAll();
+          showToast('Backup restaurado!');
+        } catch (err) {
+          showToast('Arquivo inválido.', true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function copySzSql() {
+      const el = document.getElementById('sz-sql-box');
+      if (!el) return;
+      const ta = document.createElement('textarea');
+      ta.value = el.textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('SQL copiado!');
+    }
+
+    function renderAdminAll() {
+      renderBrandLogos();
+      renderAdminBookings();
+      renderAdminLeads();
+      renderAdminFinance();
+      renderAdminChecklists();
+      renderAdminContracts();
+      renderAdminReviews();
+      renderAdminGallery();
+      renderAdminCompany();
+    }
+
+    renderPublicAll();
+  </script>
+</body>
+</html>
